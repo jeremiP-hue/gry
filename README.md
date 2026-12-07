@@ -8,7 +8,7 @@
 
 ## Co się dzieje po kliknięciu?
 
-1. W [mama.jsx](./mama.jsx) zmienna `wiadomosc` łączy wybraną grę i zwycięzcę w jedno zdanie. Przycisk przekazuje to zdanie do funkcji `wyslijWiadomosc`. [Kod przycisku](./src/PrzyciskWiadomosci.jsx)
+1. Kliknięcie przycisku uruchamia funkcję `poKliknieciu`. Składa ona zdanie z nazwą gry i zwycięzcą, a potem przekazuje je do `wyslijWiadomosc`. [Kod formularza i przycisku](./mama.jsx)
 2. Funkcja `wyslijWiadomosc` wysyła Twój tekst z przeglądarki do serwera. Jej kod znajdziesz w [src/komunikacja.js](./src/komunikacja.js).
 3. Na serwerze `odpowiedzNaWiadomosc` dodaje do tekstu słowo „Odebrano” i odsyła wynik. Tutaj możesz zmienić odpowiedź. [api/index.js](./api/index.js)
 4. React wyświetla wynik pod przyciskiem.
