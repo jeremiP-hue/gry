@@ -11,11 +11,13 @@ export default function Mein() {
     const [czyWysylam, ustawWysylanie] = useState(false)
     const [gra, ustawGre] = useState("brzdęk")
     const [wygrany, ustawWygranego] = useState("Jeremi")
+    const [wiadomosc, ustawWiadomosc] = useState([])
 
     async function poKliknieciu() {
+        ustawWiadomosc({ gra, wygrany })
         ustawWysylanie(true)
         try {
-            const odpowiedz = await wyslijWiadomosc(gra)
+            const odpowiedz = await wyslijWiadomosc( { gra, wygrany })
             ustawTekstPodPrzyciskiem(odpowiedz)
         } catch (blad) {
             ustawTekstPodPrzyciskiem(blad.message)
