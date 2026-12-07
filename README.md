@@ -8,9 +8,9 @@
 
 ## Co się dzieje po kliknięciu?
 
-1. Kliknięcie przycisku uruchamia funkcję `poKliknieciu`. Składa ona zdanie z nazwą gry i zwycięzcą, a potem przekazuje je do `wyslijWiadomosc`. [Kod formularza i przycisku](./mama.jsx)
-2. Funkcja `wyslijWiadomosc` wysyła Twój tekst z przeglądarki do serwera. Jej kod znajdziesz w [src/komunikacja.js](./src/komunikacja.js).
-3. Na serwerze `odpowiedzNaWiadomosc` dodaje do tekstu słowo „Odebrano” i odsyła wynik. Tutaj możesz zmienić odpowiedź. [api/index.js](./api/index.js)
+1. Kliknięcie przycisku uruchamia `poKliknieciu`. Ta funkcja bierze grę i zwycięzcę z Twoich list. [Kod formularza i przycisku](./mama.jsx)
+2. Funkcja `wyslijWynik` wysyła oba pola na adres `/api/wyniki`. Jeśli wybierzesz „sushi go” i „Mama”, serwer dostanie `{"gra":"sushi go","imie":"Mama"}`. [Kod wysyłania](./src/komunikacja.js)
+3. Na serwerze `odbierzWynik` sprawdza oba pola i odsyła potwierdzenie. [Kod serwera](./api/index.js)
 4. React wyświetla wynik pod przyciskiem.
 
 ## Napisz swoją stronę

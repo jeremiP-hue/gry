@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { wyslijWiadomosc } from './src/komunikacja.js'
+import { wyslijWynik } from './src/komunikacja.js'
 
 export default function Mein() {
     const [tekstPodPrzyciskiem, ustawTekstPodPrzyciskiem] = useState('')
@@ -8,11 +8,9 @@ export default function Mein() {
     const [wygrany, ustawWygranego] = useState("Jeremi")
 
     async function poKliknieciu() {
-        // Serwer przyjmuje tekst. Tutaj składamy zdanie z obu wybranych opcji.
-        const wiadomosc = `Gra: ${gra}. Wygrany: ${wygrany}.`
         ustawWysylanie(true)
         try {
-            const odpowiedz = await wyslijWiadomosc(wiadomosc)
+            const odpowiedz = await wyslijWynik(gra, wygrany)
             ustawTekstPodPrzyciskiem(odpowiedz)
         } catch (blad) {
             ustawTekstPodPrzyciskiem(blad.message)

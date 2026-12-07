@@ -1,9 +1,17 @@
-export async function wyslijWiadomosc(tresc) {
+export function wyslijWynik(gra, imie) {
+  return wyslijDoSerwera('/api/wyniki', { gra, imie })
+}
+
+export function wyslijWiadomosc(tresc) {
+  return wyslijDoSerwera('/api/wiadomosci', { tresc })
+}
+
+async function wyslijDoSerwera(adres, daneDoWyslania) {
   // fetch wysyła wiadomość na serwer. await czeka na jego odpowiedź.
-  const odpowiedzSerwera = await fetch('/api/wiadomosci', {
+  const odpowiedzSerwera = await fetch(adres, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ tresc }),
+    body: JSON.stringify(daneDoWyslania),
   })
 
   // Serwer przysyła JSON, na przykład { "odpowiedz": "Odebrano: Hej!" }.
