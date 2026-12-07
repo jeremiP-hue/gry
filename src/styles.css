@@ -1,132 +1,384 @@
-/* Kolory strony zmienisz tutaj. */
 :root {
-  font-family: "Segoe UI", sans-serif;
-  color: #233d35;
-  background: #f3f5ec;
-  line-height: 1.5;
+    font-family: "Segoe UI", sans-serif;
+    color: #f1f3f9;
+    background: #0d111c;
+    line-height: 1.5;
+
+    --panel: #191f2e;
+    --karta: #242c3e;
+    --obramowanie: #343e53;
+    --zloty: #e8b95f;
+    --tekst: #f1f3f9;
+    --tekst-slaby: #9daac0;
 }
 
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  min-width: 280px;
-  min-height: 100vh;
-  background: radial-gradient(ellipse at top left, #e0ead7, transparent 65%);
+    margin: 0;
+    min-width: 280px;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            ellipse at top left,
+            #253557 0%,
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at bottom right,
+            #30243f 0%,
+            transparent 45%
+        ),
+        #0d111c;
+
+    background-attachment: fixed;
 }
 
-/* Biała karta z formularzem. */
+/* Główny panel */
+
 main {
-  width: min(560px, calc(100% - 32px));
-  margin: clamp(24px, 8vh, 90px) auto;
-  padding: clamp(24px, 6vw, 48px);
-  background: #fffef9;
-  border: 1px solid #dce3d6;
-  border-top: 6px solid #30674d;
-  border-radius: 24px;
-  box-shadow: 0 18px 60px #29433112;
+    width: min(750px, calc(100% - 32px));
+    margin: 45px auto;
+    padding: clamp(24px, 5vw, 45px);
+
+    background: var(--panel);
+    border: 1px solid var(--obramowanie);
+    border-top: 4px solid var(--zloty);
+    border-radius: 24px;
+
+    box-shadow: 0 25px 80px #00000055;
+
+    animation: pojawienie 0.5s ease;
 }
+
+/* Nagłówek */
 
 h1 {
-  margin: 0 0 32px;
-  max-width: 420px;
-  font-size: clamp(28px, 6vw, 38px);
-  line-height: 1.18;
-  letter-spacing: -1px;
+    margin: 0 0 30px;
+    font-size: clamp(26px, 5vw, 38px);
+    line-height: 1.2;
+    letter-spacing: -1px;
 }
 
-/* Pola wyboru gry i zwycięzcy. */
+h1::before {
+    content: "BOARD GAME TRACKER";
+    display: block;
+    margin-bottom: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--zloty);
+}
+
+/* Pola wyboru */
+
 label {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 15px;
-  font-weight: 650;
+    display: block;
+    margin-bottom: 9px;
+    color: var(--tekst-slaby);
+    font-size: 14px;
+    font-weight: 600;
 }
 
 select {
-  width: 100%;
-  min-height: 52px;
-  padding: 12px 16px;
-  border: 1px solid #b9c9b9;
-  border-radius: 12px;
-  background: #f7f9f2;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
+    width: 100%;
+    min-height: 55px;
+    padding: 14px 18px;
+
+    border: 1px solid var(--obramowanie);
+    border-radius: 12px;
+
+    background: var(--karta);
+    color: var(--tekst);
+
+    font: inherit;
+    cursor: pointer;
+    color-scheme: dark;
+
+    transition: 0.2s ease;
+}
+
+select:hover {
+    border-color: var(--zloty);
+}
+
+select:focus {
+    outline: none;
+    border-color: var(--zloty);
+    box-shadow: 0 0 0 3px #e8b95f20;
 }
 
 main > div {
-  margin-bottom: 24px;
+    margin-bottom: 24px;
 }
 
 main > div p {
-  margin: 8px 0 0;
-  font-size: 13px;
-  color: #627568;
+    margin: 8px 0 0;
+    color: var(--tekst-slaby);
+    font-size: 13px;
 }
 
-/* Przycisk zapisujący wynik. */
+/* Przycisk */
+
 button {
-  width: 100%;
-  min-height: 52px;
-  margin-top: 32px;
-  padding: 14px 20px;
-  border: 0;
-  border-radius: 12px;
-  background: #30674d;
-  color: white;
-  font: inherit;
-  font-weight: 650;
-  cursor: pointer;
-  transition: background 150ms ease;
+    width: 100%;
+    min-height: 55px;
+    margin-top: 28px;
+    padding: 14px 20px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #f4d184,
+        #dca247
+    );
+
+    color: #241a0b;
+    font: inherit;
+    font-weight: 750;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+
+    box-shadow: 0 5px 20px #e8b95f20;
 }
 
 button:hover:enabled {
-  background: #234f3a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px #e8b95f45;
+    filter: brightness(1.08);
+}
+
+button:active:enabled {
+    transform: scale(0.98);
 }
 
 button:disabled {
-  background: #687f6e;
-  cursor: wait;
+    opacity: 0.5;
+    cursor: wait;
 }
 
-button:focus-visible,
-select:focus-visible {
-  outline: 3px solid #aa7b28;
-  outline-offset: 4px;
+button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
 }
 
-/* Tutaj pojawia się potwierdzenie albo komunikat błędu. */
+/* Komunikat po zapisaniu */
+
 [role="status"] {
-  margin: 20px 0 0;
-  padding: 12px 16px;
-  border: 1px solid #dce3d6;
-  border-radius: 12px;
-  background: #f3f5ec;
-  overflow-wrap: anywhere;
+    padding: 14px;
+    margin-top: 20px;
+
+    border: 1px solid #347758;
+    border-radius: 12px;
+
+    background: #17382c;
+    color: #88e0b0;
+
+    overflow-wrap: anywhere;
 }
 
 [role="status"]:empty {
-  display: none;
+    display: none;
 }
 
+[role="alert"] {
+    padding: 14px;
+    border-radius: 12px;
+    background: #49232c;
+    color: #ffa0a0;
+}
+
+/* Sekcje */
+
 section {
-  margin-top: 32px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--obramowanie);
 }
 
 h2 {
-  font-size: 20px;
+    margin: 0 0 20px;
+    font-size: 21px;
+    letter-spacing: -0.5px;
 }
 
+/* Karty statystyk graczy */
+
+section:first-of-type {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+section:first-of-type h2 {
+    grid-column: 1 / -1;
+    margin-bottom: 6px;
+}
+
+section:first-of-type p {
+    margin: 0;
+    padding: 22px 18px;
+
+    background: var(--karta);
+    border: 1px solid var(--obramowanie);
+    border-left: 4px solid;
+    border-radius: 15px;
+
+    font-size: clamp(16px, 3vw, 22px);
+    font-weight: 650;
+
+    transition: 0.2s ease;
+}
+
+section:first-of-type p:hover {
+    transform: translateY(-3px);
+    background: #2e384e;
+}
+
+/* Kolor Jeremiego */
+
+section:first-of-type p:nth-of-type(1) {
+    color: #75b6ff;
+    border-left-color: #75b6ff;
+}
+
+/* Kolor Cyryla */
+
+section:first-of-type p:nth-of-type(2) {
+    color: #73dfa7;
+    border-left-color: #73dfa7;
+}
+
+/* Kolor Mamy */
+
+section:first-of-type p:nth-of-type(3) {
+    color: #d0a4ff;
+    border-left-color: #d0a4ff;
+}
+
+/* Kolor Taty */
+
+section:first-of-type p:nth-of-type(4) {
+    color: #e8b95f;
+    border-left-color: #e8b95f;
+}
+
+/* Suma rozgrywek */
+
+section:first-of-type p:last-child {
+    grid-column: 1 / -1;
+
+    padding: 10px;
+    background: transparent;
+    border: none;
+
+    text-align: center;
+    font-size: 14px;
+    color: var(--tekst-slaby);
+}
+
+/* Historia rozgrywek */
+
 ul {
-  padding: 0;
-  list-style: none;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    max-height: 400px;
+    overflow-y: auto;
 }
 
 li {
-  padding: 12px 0;
-  border-bottom: 1px solid #dce3d6;
-  overflow-wrap: anywhere;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 16px;
+    background: var(--karta);
+
+    border: 1px solid var(--obramowanie);
+    border-radius: 12px;
+
+    overflow-wrap: anywhere;
+    transition: 0.2s ease;
+}
+
+li::before {
+    content: "🏆";
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+li:hover {
+    background: #303b52;
+    border-color: var(--zloty);
+}
+
+/* Pasek przewijania */
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #48536d;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Animacja otwierania strony */
+
+@keyframes pojawienie {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Telefony */
+
+@media (max-width: 500px) {
+    main {
+        margin: 16px auto;
+        padding: 22px;
+        border-radius: 18px;
+    }
+
+    section:first-of-type {
+        gap: 10px;
+    }
+
+    section:first-of-type p {
+        padding: 16px 12px;
+    }
+
+    li {
+        padding: 12px;
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }
