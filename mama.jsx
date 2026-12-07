@@ -22,9 +22,6 @@ export default function Mein() {
     return (
         <main>
             <h1>Kto dziś wygrał i w jakiej grze?</h1>
-            <button type="button" onClick={poKliknieciu} disabled={czyWysylam}>
-                {czyWysylam ? 'Wysyłanie…' : 'Wyślij wiadomość'}
-            </button>
             <div>
                 <label htmlFor="gra">Gra</label>
                 <select id="gra" value={gra} onChange={e => ustawGre(e.target.value)}>
@@ -45,6 +42,9 @@ export default function Mein() {
                 <option>Tata</option>
             </select>
 
+            <button type="button" onClick={poKliknieciu} disabled={czyWysylam}>
+                {czyWysylam ? 'Zapisywanie…' : 'Zapisz wynik'}
+            </button>
             <p role="status">{tekstPodPrzyciskiem}</p>
         </main>
     )
