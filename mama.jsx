@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react'
 import { pobierzWyniki, wyslijWynik } from './src/komunikacja.js'
 
+export function rozdzielWyniki(wyniki) {
+    const imiona = wyniki.map(wynik => wynik.wygrany)
+    const gry = wyniki.map(wynik => wynik.gra)
+    return { imiona, gry }
+}
+
 export default function Mein() {
     const [tekstPodPrzyciskiem, ustawTekstPodPrzyciskiem] = useState('')
     const [czyWysylam, ustawWysylanie] = useState(false)
@@ -9,6 +15,9 @@ export default function Mein() {
     const [wyniki, ustawWyniki] = useState([])
     const [bladPobierania, ustawBladPobierania] = useState('')
     const [liczbaZapisow, ustawLiczbeZapisow] = useState(0)
+
+    // Oryginalne wyniki zostają. Te dwie listy powstają z ich zawartości.
+    const { imiona, gry } = rozdzielWyniki(wyniki)
 
     // Pobierz wyniki po otwarciu strony i po każdym zapisie.
     useEffect(() => {
@@ -72,8 +81,8 @@ export default function Mein() {
                 <h2 id="wyniki">Ostatnie wyniki</h2>
                 {bladPobierania && <p role="alert">{bladPobierania}</p>}
                 <ul>
-                    {wyniki.map(wynik => (
-                        <li key={wynik.id}>{wynik.gra} — {wynik.wygrany}</li>
+                    {wyniki.map((wynik, numer) => (
+                        <li key={wynik.id}>{gry[numer]} — {imiona[numer]}</li>
                     ))}
                 </ul>
             </section>
