@@ -1,4 +1,5 @@
 import express from 'express'
+import { createSupabase } from '../server/supabase.js'
 
 const app = express()
 app.disable('x-powered-by')
@@ -8,7 +9,7 @@ app.use('/api', express.json())
 app.post('/api/wiadomosci', odpowiedzNaWiadomosc)
 app.post('/api/wyniki', odbierzWynik)
 
-function odbierzWynik(zapytanie, odpowiedz) {
+async function odbierzWynik(zapytanie, odpowiedz) {
   const { gra, imie } = zapytanie.body ?? {}
   if (typeof gra !== 'string' || gra.trim() === '') {
     return odpowiedz.status(400).json({ blad: 'Podaj nazwę gry.' })
@@ -17,7 +18,17 @@ function odbierzWynik(zapytanie, odpowiedz) {
     return odpowiedz.status(400).json({ blad: 'Podaj imię zwycięzcy.' })
   }
 
-  odpowiedz.json({ odpowiedz: `Odebrano: Gra: ${gra.trim()}. Wygrany: ${imie.trim()}.` })
+  const wynik = { gra: gra.trim(), wygrany: imie.trim() }
+  try {
+    const baza = createSupabase()
+    const { error } = await baza.from('wyniki_gier').insert(wynik)
+    if (error) throw error
+  } catch (blad) {
+    console.error('Błąd zapisu wyniku w Supabase', blad.code || blad.name)
+    return odpowiedz.status(503).json({ blad: 'Nie udało się potwierdzić zapisu wyniku w bazie.' })
+  }
+
+  odpowiedz.status(201).json({ odpowiedz: `Zapisano: Gra: ${wynik.gra}. Wygrany: ${wynik.wygrany}.` })
 }
 
 function odpowiedzNaWiadomosc(zapytanie, odpowiedz) {
