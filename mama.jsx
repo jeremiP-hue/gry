@@ -1,17 +1,39 @@
-import { useState } from 'react'
-import { wyslijWynik } from './src/komunikacja.js'
+import { useEffect, useState } from 'react'
+import { pobierzWyniki, wyslijWynik } from './src/komunikacja.js'
 
 export default function Mein() {
     const [tekstPodPrzyciskiem, ustawTekstPodPrzyciskiem] = useState('')
     const [czyWysylam, ustawWysylanie] = useState(false)
     const [gra, ustawGre] = useState("brzdęk")
     const [wygrany, ustawWygranego] = useState("Jeremi")
+    const [wyniki, ustawWyniki] = useState([])
+    const [bladPobierania, ustawBladPobierania] = useState('')
+    const [liczbaZapisow, ustawLiczbeZapisow] = useState(0)
+
+    // Pobierz wyniki po otwarciu strony i po każdym zapisie.
+    useEffect(() => {
+        const kontroler = new AbortController()
+        async function wczytajWyniki() {
+            try {
+                const dane = await pobierzWyniki(kontroler.signal)
+                ustawWyniki(dane)
+                ustawBladPobierania('')
+            } catch (blad) {
+                if (!kontroler.signal.aborted) {
+                    ustawBladPobierania('Nie udało się odświeżyć wyników.')
+                }
+            }
+        }
+        wczytajWyniki()
+        return () => kontroler.abort()
+    }, [liczbaZapisow])
 
     async function poKliknieciu() {
         ustawWysylanie(true)
         try {
             const odpowiedz = await wyslijWynik(gra, wygrany)
             ustawTekstPodPrzyciskiem(odpowiedz)
+            ustawLiczbeZapisow(liczba => liczba + 1)
         } catch (blad) {
             ustawTekstPodPrzyciskiem(blad.message)
         } finally {
@@ -46,6 +68,15 @@ export default function Mein() {
                 {czyWysylam ? 'Zapisywanie…' : 'Zapisz wynik'}
             </button>
             <p role="status">{tekstPodPrzyciskiem}</p>
+            <section aria-labelledby="wyniki">
+                <h2 id="wyniki">Ostatnie wyniki</h2>
+                {bladPobierania && <p role="alert">{bladPobierania}</p>}
+                <ul>
+                    {wyniki.map(wynik => (
+                        <li key={wynik.id}>{wynik.gra} — {wynik.wygrany}</li>
+                    ))}
+                </ul>
+            </section>
         </main>
     )
 }

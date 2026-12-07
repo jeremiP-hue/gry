@@ -1,3 +1,9 @@
+export async function pobierzWyniki(signal) {
+  const odpowiedz = await fetch('/api/wyniki', { signal, cache: 'no-store' })
+  if (!odpowiedz.ok) throw new Error('Nie udało się pobrać wyników.')
+  return odpowiedz.json()
+}
+
 export function wyslijWynik(gra, imie) {
   return wyslijDoSerwera('/api/wyniki', { gra, imie })
 }
