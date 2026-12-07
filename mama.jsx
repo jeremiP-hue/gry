@@ -13,11 +13,10 @@ export default function Mein() {
     const [gra, ustawGre] = useState("brzdęk")
     const [wygrany, ustawWygranego] = useState("Jeremi")
     const [wyniki, ustawWyniki] = useState([])
+    const [imiona, ustawImiona] = useState([])
+    const [gry, ustawGry] = useState([])
     const [bladPobierania, ustawBladPobierania] = useState('')
     const [liczbaZapisow, ustawLiczbeZapisow] = useState(0)
-
-    // Oryginalne wyniki zostają. Te dwie listy powstają z ich zawartości.
-    const { imiona, gry } = rozdzielWyniki(wyniki)
 
     // Pobierz wyniki po otwarciu strony i po każdym zapisie.
     useEffect(() => {
@@ -25,7 +24,11 @@ export default function Mein() {
         async function wczytajWyniki() {
             try {
                 const dane = await pobierzWyniki(kontroler.signal)
+                const podzielone = rozdzielWyniki(dane)
+                // Zapisujemy odpowiedź backendu w trzech stanach.
                 ustawWyniki(dane)
+                ustawImiona(podzielone.imiona)
+                ustawGry(podzielone.gry)
                 ustawBladPobierania('')
             } catch (blad) {
                 if (!kontroler.signal.aborted) {
