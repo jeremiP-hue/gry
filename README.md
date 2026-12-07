@@ -3,25 +3,19 @@
 ## Wyślij własną wiadomość
 
 1. W katalogu projektu wpisz w PowerShellu `npm.cmd run dev`.
-2. Otwórz [stronę z przyciskiem](http://127.0.0.1:5173/?przyklad).
-3. W [mama.jsx](./mama.jsx) znajdź poniższą linię. Zmień `Cześć!` na `Hej, serwerze!` i zapisz plik.
-
-```js
-const mojaWiadomosc = 'Cześć!'
-```
-
-Kliknij **Wyślij wiadomość testową**. Pod przyciskiem zobaczysz `Odebrano: Hej, serwerze!`.
+2. Otwórz [stronę z grami](http://127.0.0.1:5173). Wybierz na przykład **sushi go** i **Mama**.
+3. Kliknij **Wyślij wiadomość**. Pod przyciskiem zobaczysz `Odebrano: Gra: sushi go. Wygrany: Mama.`.
 
 ## Co się dzieje po kliknięciu?
 
-1. Przycisk uruchamia funkcję `poKliknieciu` w [mama.jsx](./mama.jsx).
+1. W [mama.jsx](./mama.jsx) zmienna `wiadomosc` łączy wybraną grę i zwycięzcę w jedno zdanie. Przycisk przekazuje to zdanie do funkcji `wyslijWiadomosc`. [Kod przycisku](./src/PrzyciskWiadomosci.jsx)
 2. Funkcja `wyslijWiadomosc` wysyła Twój tekst z przeglądarki do serwera. Jej kod znajdziesz w [src/komunikacja.js](./src/komunikacja.js).
 3. Na serwerze `odpowiedzNaWiadomosc` dodaje do tekstu słowo „Odebrano” i odsyła wynik. Tutaj możesz zmienić odpowiedź. [api/index.js](./api/index.js)
 4. React wyświetla wynik pod przyciskiem.
 
 ## Napisz swoją stronę
 
-W funkcji `StronaGlowna` w [mama.jsx](./mama.jsx) zamień `return null` na `return <h1>Moja gra</h1>`. Po zapisaniu pliku otwórz [stronę główną](http://127.0.0.1:5173). Kolory i rozmiar tekstu możesz zmieniać w [src/styles.css](./src/styles.css).
+W [mama.jsx](./mama.jsx) znajdź `<option>sushi go</option>`. Dodaj pod spodem `<option>szachy</option>` i zapisz plik. Teraz na liście gier możesz wybrać szachy. Kolory i rozmiar tekstu zmienisz w [src/styles.css](./src/styles.css).
 
 ## Uruchomienie na innym komputerze
 
