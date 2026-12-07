@@ -5,7 +5,7 @@ import './styles.css'
 
 // Dopisek ?przyklad w adresie otwiera stronę z przyciskiem.
 const parametryAdresu = new URLSearchParams(window.location.search)
-let strona = <StronaGlowna />
+let strona = <Mein />
 if (parametryAdresu.has('przyklad')) {
   strona = <PrzykladWiadomosci />
 }
